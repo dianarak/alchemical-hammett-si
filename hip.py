@@ -10,9 +10,16 @@ import pandas as pd
 from scipy import stats
 
 
+def normalize(sigma, rho, x0):
+    """Only the product rho*sigma is determined by the fit. The scale is fixed by rho = 1 for the first reaction (R1-1),
+    the convention of the alchemical sigma. Without it, a reaction with rho close to 0 changes the scale of sigma."""
+    k = rho.iloc[0]
+    return sigma*k, rho/k, x0
+
+
 def fit(table):
     """table: DataFrame, records (substituents) x reactions, no missing values.
-    Returns (sigma, rho, x0) as pandas Series. rho is relative to the first reaction."""
+    Returns (sigma, rho, x0) as pandas Series, scaled such that rho = 1 for the first reaction (see normalize)."""
     assert not table.isna().any().any()
     cols = list(table.columns)
     # initial rho: least squares over the Theil-Sen slopes of all reaction pairs, first reaction fixed at 1
@@ -30,4 +37,4 @@ def fit(table):
     x = sigma.values
     rho = {c: stats.theilslopes(table[c].values, x)[0] for c in cols}
     x0 = {c: stats.linregress(x, table[c].values)[1] for c in cols}
-    return sigma, pd.Series(rho), pd.Series(x0)
+    return normalize(sigma, pd.Series(rho), pd.Series(x0))

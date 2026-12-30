@@ -6,7 +6,7 @@ import os
 import numpy as np
 import pandas as pd
 from scipy import stats
-from hip import fit
+from hip import fit, normalize
 from hip_fit_mono import hip_sigma, load_ddE
 
 K = 627.509                                                 # kcal/mol per Hartree
@@ -141,7 +141,7 @@ def fit_missing(t):
     rho = np.insert(np.linalg.lstsq(M[:, 1:], -M[:, 0], rcond=None)[0], 0, 1.)
     s = ((t - t.median(axis=0)) / rho).mean(axis=1)
     ok = {c: t[c].notna() for c in cols}
-    return (s, pd.Series({c: stats.theilslopes(t[c][ok[c]].values, s[ok[c]].values)[0] for c in cols}),
+    return normalize(s, pd.Series({c: stats.theilslopes(t[c][ok[c]].values, s[ok[c]].values)[0] for c in cols}),
             pd.Series({c: stats.linregress(s[ok[c]].values, t[c][ok[c]].values)[1] for c in cols}))
 
 

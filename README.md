@@ -41,6 +41,7 @@ python alchemical_hammett.py R1-1 NH2               # one alchemical calculation
 - `Position`: ring positions of the two substituents (`p3p4`, `p3p5`, `p4p5`). `Pair`: their targets in that order.
   Position 3 is *m*, 4 is *p*, 5 is *m′*.
 - ΔΔEᵃ = (`dEt_alch_prod_pred` − `dEt_alch_reac_pred`); σᵃ is ΔΔEᵃ of R1-1.
+- HIP and cHIP parameters are fitted to all 13 reactions and scaled such that ρ(R1-1) = 1, as for σᵃ.
 - `summary_*` files are vertical: targets at the reference geometry.
 - `Flags_*` in the relaxed endpoints mark targets that changed bonding or did not converge; `reproduce_tables.py` skips them.
 

@@ -7,10 +7,8 @@ from hip import fit
 
 HARTREE_TO_KCAL = 627.509
 # Electron donors accelerate these reactions, the opposite response to an ionization: the sign of Delta Delta E is
-# flipped so that one sigma scale applies. R5 is left out: its substituent effects do
-# not follow the common trend (fitted rho close to 0), and including it would change the overall scale of sigma.
+# flipped, which makes their rho positive and leaves sigma unchanged.
 FLIP_SIGN = ['R6', 'R7', 'R8', 'R9', 'R10']
-DROP = ['R5']
 
 
 def load_ddE(path='summary_mono.csv'):
@@ -20,7 +18,7 @@ def load_ddE(path='summary_mono.csv'):
 
 
 def hip_sigma(d):
-    d = d[~d.Reaction.isin(DROP)].copy()
+    d = d.copy()
     d.loc[d.Reaction.isin(FLIP_SIGN), 'ddE'] *= -1
     t = d.pivot(index='Sub', columns='Reaction', values='ddE')
     t.loc['CH3'] = 0.                                       # reference substituent
