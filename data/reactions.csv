@@ -1,0 +1,14 @@
+Reaction,Description,Reactant,Product,Charge_reactant,Charge_product
+R1-1,"ionization of benzoic acid (reference reaction, rho = 1)",COOH,COO,0,-1
+R1-2,ionization of phenylacetic acid,p-MethylphenylaceticAcid,p-Methylphenylacetate,0,-1
+R2-1,hydrolysis of methyl benzoate,COOCH3,COO,0,-1
+R2-2,hydrolysis of ethyl benzoate,COOCH2CH3,COO,0,-1
+R3-1,deprotonation of anilinium,p-Toluidinium,p-Toluidine,1,0
+R3-2,deprotonation of benzylammonium,p-Methylbenzylammonium,p-Methylbenzylamine,1,0
+R4,ionization of phenol,p-Cresol,p-Cresolate,0,-1
+R5,benzoyl chloride + aniline (substituted chloride),p-MethylbenzoylChloride,p-Methylbenzanilide,0,0
+R6,aniline + benzoyl chloride (substituted aniline),p-Toluidine,4prime-Methylbenzanilide,0,0
+R7,phenolate + ethylene oxide,p-Cresolate,2-4-methylphenoxyethanol,-1,0
+R8,phenolate + propylene oxide,p-Cresolate,2-4-methylphenoxypropan-1-ol,-1,0
+R9,phenolate + ethyl iodide,p-Cresolate,1-ethoxy-4-methylbenzene,-1,0
+R10,"nitration, para product",Toluene,4-Nitrotoluene,0,0
